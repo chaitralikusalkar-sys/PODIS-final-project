@@ -1,0 +1,27 @@
+.nav-links a{
+
+    text-decoration:none;
+
+    color:#475569;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:#2563eb;
+
+}
+
+.nav-active{
+
+    color:#2563eb !important;
+
+    border-bottom:3px solid #2563eb;
+
+    padding-bottom:6px;
+
+}
