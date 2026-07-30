@@ -1,59 +1,52 @@
 import { useEffect, useState } from "react";
 
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
 import WelcomeSection from "../components/dashboard/WelcomeSection";
 import OverviewCards from "../components/dashboard/OverviewCards";
 import ProjectStatistics from "../components/dashboard/ProjectStatistics";
 import QuickAccess from "../components/dashboard/QuickAccess";
+import SemanticSearch from "./SemanticSearch";
 
 import FullScreenLoader from "../components/common/FullScreenLoader";
 
+import "../styles/Dashboard.css";
 
 function Dashboard() {
+  const [loading, setLoading] = useState(true);
 
-    const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
 
+    return () => clearTimeout(timer);
+  }, []);
 
-    useEffect(() => {
+  if (loading) {
+    return <FullScreenLoader />;
+  }
 
-        // Simulate dashboard loading
-        const timer = setTimeout(() => {
+  return (
+    <div className="dashboard">
+      <Navbar />
 
-            setLoading(false);
+      <main className="dashboard-content">
+        <WelcomeSection />
 
-        }, 1500);
+        <OverviewCards />
 
+        <ProjectStatistics />
 
-        return () => clearTimeout(timer);
+        <QuickAccess />
 
-    }, []);
+        <SemanticSearch />
+      </main>
 
-
-
-    if (loading) {
-
-        return <FullScreenLoader />;
-
-    }
-
-
-
-    return (
-
-        <div className="dashboard-page">
-
-            <WelcomeSection />
-
-            <OverviewCards />
-
-            <ProjectStatistics />
-
-            <QuickAccess />
-
-        </div>
-
-    );
-
+      <Footer />
+    </div>
+  );
 }
-
 
 export default Dashboard;

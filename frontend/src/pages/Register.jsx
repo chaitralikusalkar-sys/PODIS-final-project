@@ -7,113 +7,55 @@ import RegisterForm from "../components/auth/RegisterForm";
 import { registerUser } from "../api/authApi";
 
 function Register() {
+  const navigate = useNavigate();
 
-    const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    const [loading, setLoading] = useState(false);
-
-    const [error, setError] = useState("");
-
-    async function handleRegister(formData) {
-
-        if (
-
-            formData.password !==
-
-            formData.confirmPassword
-
-        ) {
-
-            setError(
-
-                "Passwords do not match."
-
-            );
-
-            return;
-
-        }
-
-        try {
-
-            setLoading(true);
-
-            setError("");
-
-            await registerUser({
-
-                name: formData.name,
-
-                email: formData.email,
-
-                password: formData.password
-
-            });
-
-            alert(
-
-                "Registration Successful"
-
-            );
-
-            navigate("/login");
-
-        }
-
-        catch (err) {
-
-            setError(
-
-                err.message
-
-            );
-
-        }
-
-        finally {
-
-            setLoading(false);
-
-        }
-
+  async function handleRegister(formData) {
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
     }
 
-    return (
+    try {
+      setLoading(true);
+      setError("");
 
-        <AuthLayout>
+      await registerUser({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+      });
 
-            <h2>
+      alert("Registration Successful!");
 
-                Register
+      navigate("/login");
+    } catch (err) {
+      setError(err.message || "Registration failed.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
-            </h2>
+  return (
+    <AuthLayout>
+      <div className="register-container">
+        <h2>Create Account</h2>
 
-            {
+        {error && (
+          <p style={{ color: "red" }}>
+            {error}
+          </p>
+        )}
 
-                error && (
-
-                    <p style={{ color: "red" }}>
-
-                        {error}
-
-                    </p>
-
-                )
-
-            }
-
-            <RegisterForm
-
-                onRegister={handleRegister}
-
-                loading={loading}
-
-            />
-
-        </AuthLayout>
-
-    );
-
+        <RegisterForm
+          onRegister={handleRegister}
+          loading={loading}
+        />
+      </div>
+    </AuthLayout>
+  );
 }
 
 export default Register;
