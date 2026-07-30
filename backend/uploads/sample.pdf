@@ -1,0 +1,35 @@
+{
+    "filename": "sample.pdf",
+
+    "ocr_engine": "Digital PDF",
+
+    "total_chunks": 3,
+
+    "chunks": [
+
+        {
+
+            "document":"sample.pdf",
+
+            "page":1,
+
+            "chunk_id":1,
+
+            "text":"This is the first chunk..."
+
+        },
+
+        {
+
+            "document":"sample.pdf",
+
+            "page":1,
+
+            "chunk_id":2,
+
+            "text":"Second chunk..."
+
+        }
+
+    ]
+}

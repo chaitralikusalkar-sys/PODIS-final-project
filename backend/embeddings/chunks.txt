@@ -1,0 +1,3 @@
+index = faiss.read_index(
+    "faiss_index/document.index"
+)
