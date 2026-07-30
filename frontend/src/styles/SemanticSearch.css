@@ -1,0 +1,79 @@
+/* ---------- Main Container ---------- */
+
+.semantic-container{
+    display:flex;
+    gap:24px;
+    height:calc(100vh - 140px);
+    padding:24px;
+    overflow:hidden;
+    box-sizing:border-box;
+}
+
+/* ---------- Main Content ---------- */
+
+.semantic-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+    overflow-y:auto;
+    padding-right:8px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-section{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;
+    padding:28px;
+    backdrop-filter:blur(18px);
+    color:white;
+}
+
+.hero-section h1{
+    margin:0;
+    font-size:38px;
+    font-weight:700;
+}
+
+.hero-section p{
+    margin-top:10px;
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+/* ---------- Sections ---------- */
+
+.search-section,
+.results-section,
+.history-section{
+    width:100%;
+}
+
+/* ---------- Scrollbar ---------- */
+
+.semantic-content::-webkit-scrollbar{
+    width:8px;
+}
+
+.semantic-content::-webkit-scrollbar-thumb{
+    background:#3567e8;
+    border-radius:20px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width:1200px){
+
+    .semantic-container{
+        flex-direction:column;
+        height:auto;
+        overflow:visible;
+    }
+
+    .semantic-content{
+        overflow:visible;
+    }
+
+}

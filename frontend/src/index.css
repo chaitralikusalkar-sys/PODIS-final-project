@@ -1,1 +1,113 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, #1d4ed8 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #2563eb 0%, transparent 25%),
+    linear-gradient(135deg, #07111f, #0b1830, #10254d);
+
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Floating background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+
+  background-size: 45px 45px;
+  opacity: 0.25;
+  animation: moveBackground 25s linear infinite;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+
+  background: #2563eb;
+  filter: blur(180px);
+  border-radius: 50%;
+
+  top: -180px;
+  left: -180px;
+
+  opacity: 0.25;
+  z-index: -1;
+}
+
+@keyframes moveBackground {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-45px);
+  }
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+
+/* Glass Card */
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Inputs */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  outline: none;
+}

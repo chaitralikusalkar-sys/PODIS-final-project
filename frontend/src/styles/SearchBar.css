@@ -1,0 +1,293 @@
+/* =========================================
+   SEARCH CONTAINER
+========================================= */
+
+.search-container {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 24px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   SEARCH HEADER
+========================================= */
+
+.search-header {
+    margin-bottom: 2px;
+}
+
+.search-header h2 {
+    margin: 0;
+    color: white;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.search-header p {
+    margin: 7px 0 0;
+    color: #aebed8;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   AI / EXACT MODE
+========================================= */
+
+.mode-buttons {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.mode-btn {
+    flex: 1;
+
+    padding: 14px 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    color: #dbeafe;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.mode-btn:hover {
+    background: rgba(37, 99, 235, 0.18);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.mode-btn.active {
+    background: #2563eb;
+    border-color: #4f8dff;
+
+    color: white;
+
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.32);
+}
+
+
+/* =========================================
+   SEARCH BOX
+========================================= */
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.search-input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 18px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+
+    outline: none;
+
+    background: rgba(7, 19, 41, 0.65);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+
+    box-sizing: border-box;
+}
+
+.search-input::placeholder {
+    color: #8fa2bf;
+}
+
+.search-input:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.search-input:focus {
+    border-color: #3b82f6;
+
+    background: rgba(7, 19, 41, 0.8);
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12),
+        0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.search-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   ASK BUTTON
+========================================= */
+
+.search-btn {
+    min-width: 150px;
+
+    padding: 18px 24px;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+
+    background: #3b82f6;
+
+    box-shadow:
+        0 10px 30px rgba(37, 99, 235, 0.4);
+}
+
+.search-btn:active {
+    transform: translateY(0);
+}
+
+.search-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   SELECTED DOCUMENT
+========================================= */
+
+.selected-document {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 13px 17px;
+
+    border-radius: 14px;
+
+    background: rgba(37, 99, 235, 0.11);
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+
+    color: #bfdbfe;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    overflow: hidden;
+}
+
+.selected-document strong {
+    color: white;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.search-error {
+    display: flex;
+    align-items: center;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    color: #fecaca;
+
+    background: rgba(220, 38, 38, 0.12);
+
+    border: 1px solid rgba(220, 38, 38, 0.3);
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .search-container {
+        padding: 20px;
+    }
+
+    .mode-buttons {
+        flex-direction: column;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+}
