@@ -1,0 +1,95 @@
+.upload-box{
+
+    width:100%;
+
+    max-width:600px;
+
+    margin:auto;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.upload-icon{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+
+}
+
+.upload-box h2{
+
+    color:white;
+
+    margin-bottom:10px;
+
+}
+
+.upload-box p{
+
+    color:#b8c7e6;
+
+    margin-bottom:20px;
+
+}
+
+.upload-box input{
+
+    width:100%;
+
+    margin:20px 0;
+
+    color:white;
+
+}
+
+.upload-box button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.upload-box button:hover{
+
+    background:#1d4ed8;
+
+}
+
+.upload-result{
+
+    margin-top:25px;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    background:#0f172a;
+
+}

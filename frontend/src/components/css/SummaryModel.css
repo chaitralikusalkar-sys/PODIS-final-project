@@ -1,0 +1,123 @@
+.summary-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.65);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+.summary-modal{
+
+    width:750px;
+
+    max-width:95%;
+
+    border-radius:20px;
+
+    background:#08172f;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+
+}
+
+.summary-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 30px;
+
+    background:#102347;
+
+}
+
+.summary-header h2{
+
+    color:white;
+
+}
+
+.close-btn{
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+}
+
+.summary-content{
+
+    padding:30px;
+
+    color:#dbeafe;
+
+    line-height:1.8;
+
+    font-size:17px;
+
+}
+
+.summary-loading{
+
+    padding:50px;
+
+    text-align:center;
+
+}
+
+.loader{
+
+    width:50px;
+
+    height:50px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    border:5px solid rgba(255,255,255,.2);
+
+    border-top:5px solid #3b82f6;
+
+    animation:spin 1s linear infinite;
+
+}
+
+.summary-loading p{
+
+    color:white;
+
+    margin-top:20px;
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
