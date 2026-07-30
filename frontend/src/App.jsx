@@ -5,6 +5,7 @@ import SemanticSearch from "./pages/SemanticSearch";
 import OCRResult from "./pages/OCRResult";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AIPage from "./pages/AIPage";
 
 import PrivateRoute from "./components/PrivateRoute";
 
@@ -13,25 +14,11 @@ import "./App.css";
 function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
 
-      {/* Redirect Home to Login */}
-      <Route
-        path="/"
-        element={<Navigate to="/login" replace />}
-      />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
-      {/* Authentication */}
-      <Route
-        path="/login"
-        element={<Login />}
-      />
-
-      <Route
-        path="/register"
-        element={<Register />}
-      />
-
-      {/* Dashboard */}
       <Route
         path="/dashboard"
         element={
@@ -41,7 +28,6 @@ function App() {
         }
       />
 
-      {/* Semantic Search */}
       <Route
         path="/search"
         element={
@@ -51,7 +37,6 @@ function App() {
         }
       />
 
-      {/* OCR */}
       <Route
         path="/ocr"
         element={
@@ -61,6 +46,15 @@ function App() {
         }
       />
 
+      {/* AI Page */}
+      <Route
+        path="/ai"
+        element={
+          <PrivateRoute>
+            <AIPage />
+          </PrivateRoute>
+        }
+      />
     </Routes>
   );
 }

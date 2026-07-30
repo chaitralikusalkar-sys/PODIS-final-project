@@ -1,0 +1,31 @@
+.summary-card{
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+.summary-card h2{
+
+    margin-bottom:15px;
+
+    color:#60a5fa;
+
+}
+
+.summary-card p{
+
+    color:#dbeafe;
+
+    line-height:1.8;
+
+}

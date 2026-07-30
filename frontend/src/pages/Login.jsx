@@ -1,108 +1,64 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-import { loginUser } from "../services/authAPI";
+import AuthLayout from "../layouts/AuthLayout";
+import LoginForm from "../components/auth/LoginForm";
+import FullScreenLoader from "../components/common/FullScreenLoader";
 
-import "../styles/Login.css";
+import { loginUser } from "../api/authApi";
+import { saveToken } from "../utils/auth";
 
 function Login() {
-
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("");
-
-  const [password, setPassword] = useState("");
-
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleLogin = async (e) => {
-
-    e.preventDefault();
-
-    setLoading(true);
-
+  const handleLogin = async (formData) => {
     try {
+      setLoading(true);
+      setError("");
 
-      const data = await loginUser(
-        email,
-        password
+      const response = await loginUser(
+        formData.email,
+        formData.password
       );
 
-      // Save JWT
-      localStorage.setItem(
-        "token",
-        data.access_token
-      );
+      saveToken(response.access_token);
 
       alert("Login Successful!");
 
-      navigate("/search");
-
-    } catch (error) {
-
-      alert(error.message);
-
+      // Change to "/search" if that's your intended landing page.
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err.message || "Login failed.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
-
   };
 
   return (
+    <>
+      {loading && <FullScreenLoader />}
 
-    <div className="login-container">
+      <AuthLayout>
+        <div className="login-container">
+          <h2>PODIS Login</h2>
 
-      <div className="login-card">
+          {error && (
+            <p style={{ color: "red" }}>
+              {error}
+            </p>
+          )}
 
-        <h1>🛡️ PODIS</h1>
-
-        <h2>Login</h2>
-
-        <form onSubmit={handleLogin}>
-
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e)=>setEmail(e.target.value)}
-            required
+          <LoginForm
+            onLogin={handleLogin}
+            loading={loading}
           />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e)=>setPassword(e.target.value)}
-            required
-          />
-
-          <button
-            type="submit"
-            disabled={loading}
-          >
-            {loading ? "Logging in..." : "Login"}
-          </button>
-
-        </form>
-
-        <p>
-
-          Don't have an account?
-
-          <Link to="/register">
-
-            Register
-
-          </Link>
-
-        </p>
-
-      </div>
-
-    </div>
-
+        </div>
+      </AuthLayout>
+    </>
   );
-
 }
 
 export default Login;

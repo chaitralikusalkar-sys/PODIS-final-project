@@ -1,117 +1,61 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-import { registerUser } from "../services/authAPI";
+import AuthLayout from "../layouts/AuthLayout";
+import RegisterForm from "../components/auth/RegisterForm";
 
-import "../styles/Register.css";
+import { registerUser } from "../api/authApi";
 
 function Register() {
-
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState("");
-
-  const [email, setEmail] = useState("");
-
-  const [password, setPassword] = useState("");
-
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleRegister = async (e) => {
-
-    e.preventDefault();
-
-    setLoading(true);
+  async function handleRegister(formData) {
+    if (formData.password !== formData.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
 
     try {
+      setLoading(true);
+      setError("");
 
       await registerUser({
-
-        username,
-
-        email,
-
-        password,
-
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
       });
 
       alert("Registration Successful!");
 
       navigate("/login");
-
-    } catch (error) {
-
-      alert(error.message);
-
+    } catch (err) {
+      setError(err.message || "Registration failed.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
-
-  };
+  }
 
   return (
-
-    <div className="login-container">
-
-      <div className="login-card">
-
-        <h1>🛡️ PODIS</h1>
-
+    <AuthLayout>
+      <div className="register-container">
         <h2>Create Account</h2>
 
-        <form onSubmit={handleRegister}>
+        {error && (
+          <p style={{ color: "red" }}>
+            {error}
+          </p>
+        )}
 
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e)=>setUsername(e.target.value)}
-            required
-          />
-
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e)=>setEmail(e.target.value)}
-            required
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e)=>setPassword(e.target.value)}
-            required
-          />
-
-          <button
-            type="submit"
-            disabled={loading}
-          >
-            {loading ? "Creating..." : "Register"}
-          </button>
-
-        </form>
-
-        <p>
-
-          Already have an account?
-
-          <Link to="/login">
-
-            Login
-
-          </Link>
-
-        </p>
-
+        <RegisterForm
+          onRegister={handleRegister}
+          loading={loading}
+        />
       </div>
-
-    </div>
-
+    </AuthLayout>
   );
-
 }
 
 export default Register;
