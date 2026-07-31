@@ -1,0 +1,193 @@
+.document-sidebar{
+
+    width:300px;
+    min-width:300px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:22px;
+
+    padding:22px;
+
+    box-sizing:border-box;
+
+    overflow:hidden;
+
+}
+
+/* ---------- Header ---------- */
+
+.sidebar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    flex-shrink:0;
+
+}
+
+.sidebar-header h2{
+
+    color:white;
+
+    font-size:22px;
+
+    margin-bottom:5px;
+
+}
+
+.sidebar-header p{
+
+    color:#cbd5e1;
+
+    font-size:14px;
+
+}
+
+.file-count{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* ---------- Scroll only here ---------- */
+
+.document-list{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    padding-right:5px;
+
+}
+
+.document-list::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.document-list::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:20px;
+
+}
+
+/* ---------- Card ---------- */
+
+.document-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid transparent;
+
+}
+
+.document-item:hover{
+
+    transform:translateY(-2px);
+
+    background:rgba(37,99,235,.15);
+
+    border-color:#2563eb;
+
+}
+
+.document-item.active{
+
+    background:#2563eb;
+
+    border-color:#4f8dff;
+
+    box-shadow:0 8px 25px rgba(37,99,235,.35);
+
+}
+
+.document-icon{
+
+    font-size:26px;
+
+}
+
+.document-info{
+
+    flex:1;
+
+}
+
+.document-info h4{
+
+    color:white;
+
+    font-size:15px;
+
+    margin:0 0 4px;
+
+    word-break:break-word;
+
+}
+
+.document-info p{
+
+    color:#dbeafe;
+
+    font-size:12px;
+
+    margin:0;
+
+}
+
+.sidebar-message{
+
+    text-align:center;
+
+    color:#cbd5e1;
+
+    padding:25px 10px;
+
+}

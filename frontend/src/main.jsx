@@ -9,13 +9,10 @@ import "react-toastify/dist/ReactToastify.css";
 import App from "./App";
 import "./index.css";
 
-ReactDOM.createRoot(
-  document.getElementById("root")
-).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <App />
-
       <ToastContainer
         position="top-right"
         autoClose={3000}
@@ -23,4 +20,4 @@ ReactDOM.createRoot(
       />
     </BrowserRouter>
   </React.StrictMode>
-)
+);

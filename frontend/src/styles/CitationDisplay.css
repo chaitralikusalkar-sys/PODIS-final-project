@@ -1,0 +1,93 @@
+.citation-card{
+
+    margin-top:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    padding:25px;
+
+    color:white;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.citation-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.citation-header h2{
+
+    font-size:24px;
+
+}
+
+.citation-score{
+
+    background:#2563eb;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+}
+
+.citation-info{
+
+    display:flex;
+
+    gap:40px;
+
+    margin-bottom:20px;
+
+}
+
+.citation-info strong{
+
+    color:#60a5fa;
+
+    display:block;
+
+    margin-bottom:6px;
+
+}
+
+.citation-info p{
+
+    margin:0;
+
+    color:#e2e8f0;
+
+}
+
+.citation-text{
+
+    background:rgba(255,255,255,.05);
+
+    padding:18px;
+
+    border-radius:14px;
+
+    line-height:1.8;
+
+    border-left:5px solid #2563eb;
+
+    color:#f8fafc;
+
+}
