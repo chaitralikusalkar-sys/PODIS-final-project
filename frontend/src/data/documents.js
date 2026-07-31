@@ -1,3 +1,7 @@
+
+
+const filteredDocuments = [];
+
 export const documents = [
   {
     id: 1,

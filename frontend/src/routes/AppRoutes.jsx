@@ -8,11 +8,14 @@ import DocumentDetails from "../pages/DocumentDetails.jsx";
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<UploadDocument />} />
-      <Route path="/documents" element={<MyDocuments />} />
-      <Route path="/preview" element={<DocumentPreview />} />
-      <Route path="/details" element={<DocumentDetails />} />
-    </Routes>
+  <Route path="/" element={<UploadDocument />} />
+  <Route path="/documents" element={<MyDocuments />} />
+  <Route path="/preview" element={<DocumentPreview />} />
+  <Route
+    path="/details/:id"
+    element={<DocumentDetails />}
+  />
+</Routes>
   );
 }
 
