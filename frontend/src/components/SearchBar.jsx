@@ -2,16 +2,24 @@ import { useState } from "react";
 import "../styles/SearchBar.css";
 
 function SearchBar({
+  search = "",
+  setSearch,
   selectedDocument,
   onSearch,
-  loading,
+  loading = false,
 }) {
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(search);
   const [mode, setMode] = useState("AI");
   const [error, setError] = useState("");
 
   const handleSearch = () => {
     if (loading) return;
+
+    // Old search support
+    if (!selectedDocument && setSearch) {
+      setSearch(searchText);
+      return;
+    }
 
     if (!selectedDocument) {
       setError("Please upload or select a document first.");
@@ -25,70 +33,63 @@ function SearchBar({
 
     setError("");
 
-    onSearch(searchText.trim(), mode);
+    if (onSearch) {
+      onSearch(searchText.trim(), mode);
+    }
 
-    // Optional
-    // setSearchText("");
+    if (setSearch) {
+      setSearch(searchText);
+    }
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !loading) {
+    if (e.key === "Enter") {
       handleSearch();
     }
   };
 
   return (
     <div className="search-container">
-
       <div className="mode-buttons">
-
         <button
-          className={`mode-btn ${
-            mode === "AI" ? "active" : ""
-          }`}
+          className={`mode-btn ${mode === "AI" ? "active" : ""}`}
           onClick={() => setMode("AI")}
         >
           🤖 AI Explanation
         </button>
 
         <button
-          className={`mode-btn ${
-            mode === "Exact" ? "active" : ""
-          }`}
+          className={`mode-btn ${mode === "Exact" ? "active" : ""}`}
           onClick={() => setMode("Exact")}
         >
           📄 Exact Answer
         </button>
-
       </div>
 
       <div className="search-box">
-
         <input
-  type="text"
-  className="search-input"
-  placeholder="Ask anything about your uploaded documents..."
-  value={searchText}
-  disabled={loading}
-  onChange={(e) => {
-    setSearchText(e.target.value);
-    setError("");
-  }}
-  onKeyDown={handleKeyDown}
-/>
+          type="text"
+          className="search-input"
+          placeholder="Search documents or ask AI..."
+          value={searchText}
+          disabled={loading}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+            if (setSearch) {
+              setSearch(e.target.value);
+            }
+            setError("");
+          }}
+          onKeyDown={handleKeyDown}
+        />
 
         <button
           className="search-btn"
           onClick={handleSearch}
           disabled={loading}
         >
-          {loading ? (
-            <>🤖 Thinking...</>
-          ) : (
-            <>🔍 Ask AI</>
-          )}
+          {loading ? "🤖 Thinking..." : "🔍 Search"}
         </button>
-
       </div>
 
       {error && (
@@ -103,7 +104,6 @@ function SearchBar({
           <strong> {selectedDocument.filename}</strong>
         </div>
       )}
-
     </div>
   );
 }
