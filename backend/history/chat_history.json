@@ -232,5 +232,15 @@
         "time": "2026-07-30 11:10:38",
         "question": "hello",
         "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-30 13:09:48",
+        "question": "what is the main topic of this document?",
+        "answer": "404 Client Error: Not Found for url: http://localhost:11434/api/generate"
+    },
+    {
+        "time": "2026-07-30 13:27:35",
+        "question": "What is the main topic of this document?",
+        "answer": "404 Client Error: Not Found for url: http://localhost:11434/api/generate"
     }
 ]

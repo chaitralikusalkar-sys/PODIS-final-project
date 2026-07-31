@@ -1,9 +1,10 @@
 import requests
 
+
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 
-# Change this if you use another Ollama model.
-MODEL_NAME = "qwen2.5-coder:7b"
+# Model installed in Ollama and used by PODIS
+MODEL_NAME = "qwen2.5:1.5b"
 
 
 def generate_answer(question, context):
@@ -12,10 +13,10 @@ def generate_answer(question, context):
     """
 
     prompt = f"""
-You are the AI Explanation module of an offline PDF assistant.
+You are the offline AI answer module of PODIS.
 
 Your task is to answer the user's question using ONLY the
-information provided in the PDF context.
+information provided in the uploaded PDF context.
 
 IMPORTANT RULES:
 
@@ -25,7 +26,9 @@ IMPORTANT RULES:
 4. Do NOT invent facts, examples, names, or dates.
 5. Keep the meaning faithful to the document.
 6. If the answer cannot be found in the context, reply EXACTLY:
-   Answer not found in the uploaded document.
+
+Answer not found in the uploaded document.
+
 7. Answer in the SAME LANGUAGE as the user's question.
 8. Keep the answer clear and concise.
 
@@ -35,10 +38,11 @@ PDF CONTEXT:
 USER QUESTION:
 {question}
 
-AI ANSWER:
+ANSWER:
 """
 
     try:
+
         response = requests.post(
             OLLAMA_URL,
             json={
@@ -65,4 +69,8 @@ AI ANSWER:
         return answer
 
     except requests.exceptions.RequestException as e:
-        return f"Unable to connect to the offline AI model. ({e})"
+
+        return (
+            "Unable to connect to the offline AI model. "
+            f"({e})"
+        )

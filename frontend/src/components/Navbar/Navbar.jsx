@@ -1,58 +1,49 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { FaShieldAlt, FaUserCircle } from "react-icons/fa";
 
 function Navbar() {
-  return (
-    <nav
-      style={{
-        background: "#222",
-        padding: "15px",
-        display: "flex",
-        gap: "20px",
-      }}
-    >
-      <Link
-        style={{ color: "white", textDecoration: "none" }}
-        to="/"
-      >
-        Home
-      </Link>
+    const navigate = useNavigate();
 
-      <Link
-        style={{ color: "white", textDecoration: "none" }}
-        to="/dashboard"
-      >
-        Dashboard
-      </Link>
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("access_token");
+        navigate("/");
+    };
 
-      <Link
-        style={{ color: "white", textDecoration: "none" }}
-        to="/upload"
-      >
-        Upload
-      </Link>
+    return (
+        <header className="top-navbar">
 
-      <Link
-        style={{ color: "white", textDecoration: "none" }}
-        to="/chat"
-      >
-        AI Chat
-      </Link>
+            {/* Brand */}
+            <Link to="/dashboard" className="navbar-brand">
 
-      <Link
-        style={{ color: "white", textDecoration: "none" }}
-        to="/documents"
-      >
-        Documents
-      </Link>
+                <FaShieldAlt className="navbar-logo" />
 
-      <Link
-        style={{ color: "white", textDecoration: "none" }}
-        to="/history"
-      >
-        History
-      </Link>
-    </nav>
-  );
+                <div>
+                    <h2>PODIS</h2>
+                    <span>Private Offline Document Intelligence</span>
+                </div>
+
+            </Link>
+
+            {/* Right side */}
+            <div className="navbar-right">
+
+                <div className="navbar-user">
+                    <FaUserCircle />
+                    <span>User</span>
+                </div>
+
+                <button
+                    className="navbar-logout"
+                    onClick={handleLogout}
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+    );
 }
 
 export default Navbar;

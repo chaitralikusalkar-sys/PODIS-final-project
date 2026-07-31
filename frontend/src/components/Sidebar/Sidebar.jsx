@@ -1,64 +1,90 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import {
-  FaHome,
-  FaFileAlt,
-  FaUpload,
-  FaCog
+    FaHome,
+    FaFileAlt,
+    FaUpload,
+    FaHistory,
+    FaCog
 } from "react-icons/fa";
 
+import "../../styles/Dashboard.css";
+
 function Sidebar() {
-  return (
 
-    <aside className="hidden md:block fixed top-16 left-0 w-64 h-screen bg-gray-900 text-white">
+    const getLinkClass = ({ isActive }) =>
+        `sidebar-link ${isActive ? "active" : ""}`;
 
-      <div className="p-6">
+    return (
 
-        <h2 className="text-xl font-bold mb-8">
-          Dashboard
-        </h2>
+        <aside className="dashboard-sidebar">
 
-        <nav className="space-y-5">
+            {/* Brand */}
+            <div className="sidebar-brand">
 
-          <Link
-            to="/dashboard"
-            className="flex items-center gap-3 hover:text-blue-400"
-          >
-            <FaHome />
-            Dashboard
-          </Link>
+                <div className="sidebar-brand-icon">
+                    🛡️
+                </div>
 
-          <Link
-            to="/documents"
-            className="flex items-center gap-3 hover:text-blue-400"
-          >
-            <FaFileAlt />
-            Documents
-          </Link>
+                <div>
+                    <h2>PODIS</h2>
+                    <span>Offline AI</span>
+                </div>
 
-          <Link
-            to="/upload"
-            className="flex items-center gap-3 hover:text-blue-400"
-          >
-            <FaUpload />
-            Upload
-          </Link>
+            </div>
 
-          <Link
-            to="/settings"
-            className="flex items-center gap-3 hover:text-blue-400"
-          >
-            <FaCog />
-            Settings
-          </Link>
 
-        </nav>
+            {/* Navigation */}
+            <nav className="sidebar-nav">
 
-      </div>
+                <NavLink
+                    to="/dashboard"
+                    className={getLinkClass}
+                >
+                    <FaHome />
+                    <span>Dashboard</span>
+                </NavLink>
 
-    </aside>
 
-  );
+                <NavLink
+                    to="/documents"
+                    className={getLinkClass}
+                >
+                    <FaFileAlt />
+                    <span>Documents</span>
+                </NavLink>
+
+
+                <NavLink
+                    to="/upload"
+                    className={getLinkClass}
+                >
+                    <FaUpload />
+                    <span>Upload</span>
+                </NavLink>
+
+
+                <NavLink
+                    to="/history"
+                    className={getLinkClass}
+                >
+                    <FaHistory />
+                    <span>History</span>
+                </NavLink>
+
+
+                <NavLink
+                    to="/settings"
+                    className={getLinkClass}
+                >
+                    <FaCog />
+                    <span>Settings</span>
+                </NavLink>
+
+            </nav>
+
+        </aside>
+    );
 }
 
 export default Sidebar;

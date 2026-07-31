@@ -7,7 +7,6 @@ function SearchBar({
   loading,
 }) {
   const [searchText, setSearchText] = useState("");
-  const [mode, setMode] = useState("AI");
   const [error, setError] = useState("");
 
   const handleSearch = () => {
@@ -25,10 +24,8 @@ function SearchBar({
 
     setError("");
 
-    onSearch(searchText.trim(), mode);
-
-    // Optional
-    // setSearchText("");
+    // Exact Answer is now the only mode
+    onSearch(searchText.trim(), "Exact");
   };
 
   const handleKeyDown = (e) => {
@@ -40,44 +37,39 @@ function SearchBar({
   return (
     <div className="search-container">
 
+      {/* Answer Mode */}
+
       <div className="mode-buttons">
 
         <button
-          className={`mode-btn ${
-            mode === "AI" ? "active" : ""
-          }`}
-          onClick={() => setMode("AI")}
-        >
-          🤖 AI Explanation
-        </button>
-
-        <button
-          className={`mode-btn ${
-            mode === "Exact" ? "active" : ""
-          }`}
-          onClick={() => setMode("Exact")}
+          type="button"
+          className="mode-btn active"
+          disabled={loading}
         >
           📄 Exact Answer
         </button>
 
       </div>
 
+      {/* Search Box */}
+
       <div className="search-box">
 
         <input
-  type="text"
-  className="search-input"
-  placeholder="Ask anything about your uploaded documents..."
-  value={searchText}
-  disabled={loading}
-  onChange={(e) => {
-    setSearchText(e.target.value);
-    setError("");
-  }}
-  onKeyDown={handleKeyDown}
-/>
+          type="text"
+          className="search-input"
+          placeholder="Ask anything about your uploaded documents..."
+          value={searchText}
+          disabled={loading}
+          onChange={(e) => {
+            setSearchText(e.target.value);
+            setError("");
+          }}
+          onKeyDown={handleKeyDown}
+        />
 
         <button
+          type="button"
           className="search-btn"
           onClick={handleSearch}
           disabled={loading}
@@ -91,11 +83,15 @@ function SearchBar({
 
       </div>
 
+      {/* Error */}
+
       {error && (
         <div className="search-error">
           ❌ {error}
         </div>
       )}
+
+      {/* Selected Document */}
 
       {selectedDocument && (
         <div className="selected-document">

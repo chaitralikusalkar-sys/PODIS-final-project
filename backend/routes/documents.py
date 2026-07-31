@@ -1,4 +1,6 @@
+
 import os
+
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
@@ -7,8 +9,8 @@ from database import get_db
 from models import Document
 from services.document_service import save_pdf
 from services.ai_service import process_pdf
-from utils.faiss_manager import delete_document_from_faiss
 from utils.dependencies import get_current_user
+
 
 router = APIRouter(
     prefix="/documents",
@@ -19,6 +21,7 @@ router = APIRouter(
 # =====================================
 # Upload Document API
 # =====================================
+
 @router.post("/upload")
 def upload_document(
     file: UploadFile = File(...),
@@ -43,7 +46,7 @@ def upload_document(
     db.commit()
     db.refresh(new_document)
 
-    # Process PDF and add to FAISS
+    # Process PDF
     process_pdf(file_path)
 
     return {
@@ -59,6 +62,7 @@ def upload_document(
 # =====================================
 # Get User Documents API
 # =====================================
+
 @router.get("/")
 def get_documents(
     db: Session = Depends(get_db),
@@ -72,6 +76,7 @@ def get_documents(
     )
 
     return documents
+
 
 # =====================================
 # Delete Document API
@@ -96,7 +101,7 @@ def delete_document(
     if not document:
         raise HTTPException(
             status_code=404,
-            detail="Document not found"
+            detail="Document not found."
         )
 
     document_name = document.filename
@@ -106,33 +111,47 @@ def delete_document(
     # Delete PDF file
     # ---------------------------------
 
-    if file_path and os.path.exists(file_path):
+    if file_path:
 
-        os.remove(file_path)
+        file_path = os.path.normpath(file_path)
 
-    # ---------------------------------
-    # Delete from FAISS
-    # ---------------------------------
+        if os.path.isfile(file_path):
 
-    delete_document_from_faiss(
-        document_name
-    )
+            try:
+
+                os.remove(file_path)
+
+                print(
+                    f"PDF DELETED: {file_path}"
+                )
+
+            except OSError as error:
+
+                print(
+                    f"WARNING: Could not delete PDF: {error}"
+                )
 
     # ---------------------------------
     # Delete database record
     # ---------------------------------
 
     db.delete(document)
-
     db.commit()
+
+    print(
+        f"DATABASE RECORD DELETED: {document_name}"
+    )
 
     return {
         "message": "Document deleted successfully",
         "filename": document_name
     }
+
+
 # =====================================
 # View PDF API
 # =====================================
+
 @router.get("/view/{document_id}")
 def view_document(
     document_id: int,
@@ -152,17 +171,54 @@ def view_document(
     if not document:
         raise HTTPException(
             status_code=404,
-            detail="Document not found"
+            detail="Document not found."
         )
 
-    if not os.path.exists(document.file_path):
+    # ---------------------------------
+    # Get stored file path
+    # ---------------------------------
+
+    file_path = document.file_path
+
+    if not file_path:
+
         raise HTTPException(
             status_code=404,
-            detail="PDF file not found"
+            detail="PDF file path is empty."
         )
 
+    # Normalize Windows path
+    file_path = os.path.normpath(file_path)
+
+    # ---------------------------------
+    # Debug information
+    # ---------------------------------
+
+    print("--------------------------------")
+    print("DOCUMENT ID:", document.id)
+    print("FILENAME:", document.filename)
+    print("DATABASE FILE PATH:", document.file_path)
+    print("NORMALIZED FILE PATH:", file_path)
+    print("FILE EXISTS:", os.path.isfile(file_path))
+    print("--------------------------------")
+
+    # ---------------------------------
+    # Check PDF exists
+    # ---------------------------------
+
+    if not os.path.isfile(file_path):
+
+        raise HTTPException(
+            status_code=404,
+            detail="PDF file not found."
+        )
+
+    # ---------------------------------
+    # Return PDF
+    # ---------------------------------
+
     return FileResponse(
-        path=document.file_path,
+        path=file_path,
         media_type="application/pdf",
         filename=document.filename
     )

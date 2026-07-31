@@ -1,27 +1,29 @@
+import "./AuthLayout.css";
+
 function AuthLayout({ title, subtitle, children }) {
-  return (
-    <div className="min-h-screen bg-gray-100 flex justify-center items-center px-4">
+    return (
+        <div className="auth-page">
 
-      <div className="bg-white shadow-xl rounded-xl p-6 md:p-8 w-full max-w-md">
+            <div className="auth-card">
 
-        <h1 className="text-3xl font-bold text-center">
+                {title && (
+                    <h1 className="auth-title">
+                        {title}
+                    </h1>
+                )}
 
-          {title}
+                {subtitle && (
+                    <p className="auth-subtitle">
+                        {subtitle}
+                    </p>
+                )}
 
-        </h1>
+                {children}
 
-        <p className="text-center text-gray-500 mt-2 mb-6">
+            </div>
 
-          {subtitle}
-
-        </p>
-
-        {children}
-
-      </div>
-
-    </div>
-  );
+        </div>
+    );
 }
 
 export default AuthLayout;

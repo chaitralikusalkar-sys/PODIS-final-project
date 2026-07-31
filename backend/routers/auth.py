@@ -14,8 +14,15 @@ class LoginRequest(BaseModel):
 @router.post("/login")
 def login(data: LoginRequest):
 
-    # Demo credentials
-    if data.username == "admin" and data.password == "admin123":
+    print("========== LOGIN REQUEST ==========")
+    print("USERNAME:", data.username)
+    print("PASSWORD:", data.password)
+    print("===================================")
+
+    if (
+        data.username == "sam@example.com"
+        and data.password == "1234"
+    ):
 
         token = create_access_token(data.username)
 

@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 
-import Navbar from "../components/Navbar";
+import Sidebar from "../components/Sidebar/Sidebar";
 import Footer from "../components/Footer";
 
 import WelcomeSection from "../components/dashboard/WelcomeSection";
 import OverviewCards from "../components/dashboard/OverviewCards";
 import ProjectStatistics from "../components/dashboard/ProjectStatistics";
 import QuickAccess from "../components/dashboard/QuickAccess";
-import SemanticSearch from "./SemanticSearch";
 
 import FullScreenLoader from "../components/common/FullScreenLoader";
 
@@ -19,7 +18,7 @@ function Dashboard() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1500);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, []);
@@ -30,9 +29,13 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
-      <Navbar />
 
+      {/* Sidebar */}
+      <Sidebar />
+
+      {/* Main Content */}
       <main className="dashboard-content">
+
         <WelcomeSection />
 
         <OverviewCards />
@@ -41,10 +44,10 @@ function Dashboard() {
 
         <QuickAccess />
 
-        <SemanticSearch />
+        <Footer />
+
       </main>
 
-      <Footer />
     </div>
   );
 }

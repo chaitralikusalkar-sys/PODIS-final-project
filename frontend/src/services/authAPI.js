@@ -1,59 +1,38 @@
-const BASE_URL = "http://127.0.0.1:8000";
+const API_URL = "http://localhost:8000";
 
-// ==========================
-// Register User
-// ==========================
-export async function registerUser(userData) {
+export async function loginUser(username, password) {
 
-  const response = await fetch(`${BASE_URL}/auth/register`, {
+    const formData = new URLSearchParams();
 
-    method: "POST",
+    formData.append("username", username);
+    formData.append("password", password);
 
-    headers: {
-      "Content-Type": "application/json",
-    },
+    const response = await fetch(
+        `${API_URL}/auth/login`,
+        {
+            method: "POST",
 
-    body: JSON.stringify(userData),
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
 
-  });
+            body: formData.toString(),
+        }
+    );
 
-  const data = await response.json();
+    const data = await response.json();
 
-  if (!response.ok) {
-    throw new Error(data.detail || "Registration failed");
-  }
+    console.log("LOGIN STATUS:", response.status);
+    console.log("LOGIN RESPONSE:", data);
 
-  return data;
-}
+    if (!response.ok) {
 
-// ==========================
-// Login User
-// ==========================
-export async function loginUser(email, password) {
+        if (typeof data.detail === "string") {
+            throw new Error(data.detail);
+        }
 
-  const formData = new URLSearchParams();
+        throw new Error("Login failed.");
+    }
 
-  // FastAPI OAuth2PasswordRequestForm expects:
-  formData.append("username", email);
-  formData.append("password", password);
-
-  const response = await fetch(`${BASE_URL}/auth/login`, {
-
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-
-    body: formData,
-
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.detail || "Login failed");
-  }
-
-  return data;
+    return data;
 }

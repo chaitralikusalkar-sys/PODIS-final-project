@@ -1,147 +1,150 @@
+
 import { useState } from "react";
 
 import ChatWindow from "./ChatWindow";
 import PromptInput from "./PromptInput";
-import Dashboard from "./Dashboard";
+import AIChatEmptyState from "./AIChatEmptyState";
 
 import { chatWithAI } from "../../api/chatApi";
 
 import "../css/AIChatWorkspace.css";
 
 function AIChatWorkspace() {
-
     const [messages, setMessages] = useState([]);
-
     const [typing, setTyping] = useState(false);
 
     const sendMessage = async (text) => {
-
         if (!text.trim()) return;
 
         const now = new Date().toLocaleTimeString([], {
-
             hour: "2-digit",
-
-            minute: "2-digit"
-
+            minute: "2-digit",
         });
 
         const userMessage = {
-
             type: "user",
-
             message: text,
-
-            time: now
-
+            time: now,
         };
 
         setMessages((prev) => [...prev, userMessage]);
-
         setTyping(true);
 
         try {
-
+            // 🔒 Existing backend API — DO NOT CHANGE
             const result = await chatWithAI(text);
 
-            const aiMessage = {
+            /*
+             * Backend response:
+             *
+             * {
+             *   question: "...",
+             *   answer: "...",
+             *   page: 5,
+             *   confidence: "95%",
+             *   mode: "Exact",
+             *   document: "Education_Rights.pdf",
+             *   citation: "Education_Rights.pdf (Page 5)",
+             *   document_id: 31,
+             *   filename: "Education_Rights.pdf"
+             * }
+             */
 
+            const citation = result.document || result.filename
+                ? {
+                    document: result.document || result.filename || "Unknown document",
+                    filename: result.filename || result.document || "Unknown document",
+                    page: result.page ?? "N/A",
+                    citation: result.citation || "",
+                    document_id: result.document_id ?? null,
+                    mode: result.mode || "Exact",
+                }
+                : null;
+
+            const aiMessage = {
                 type: "ai",
 
-                message: result.answer || "No response received.",
+                message:
+                    result.answer ||
+                    "No answer was returned by the AI.",
 
-                confidence: result.confidence || 0,
+                confidence:
+                    result.confidence ?? "0%",
 
-                sources: result.sources || [],
+                mode:
+                    result.mode || "Exact",
 
-                time: new Date().toLocaleTimeString([], {
+                sources:
+                    citation ? [citation] : [],
 
-                    hour: "2-digit",
-
-                    minute: "2-digit"
-
-                })
-
+                time:
+                    new Date().toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                    }),
             };
 
-            setMessages((prev) => [...prev, aiMessage]);
-
-        }
-
-        catch {
-
             setMessages((prev) => [
-
                 ...prev,
-
-                {
-
-                    type: "ai",
-
-                    message: "Unable to connect with AI.",
-
-                    confidence: 0,
-
-                    sources: [],
-
-                    time: now
-
-                }
-
+                aiMessage,
             ]);
 
-        }
+        } catch (error) {
+            console.error("AI CHAT ERROR:", error);
 
-        finally {
+            setMessages((prev) => [
+                ...prev,
+                {
+                    type: "ai",
+                    message:
+                        "Unable to connect with the AI service. Please make sure the backend is running.",
+                    confidence: "0%",
+                    mode: "Error",
+                    sources: [],
+                    time: now,
+                },
+            ]);
 
+        } finally {
             setTyping(false);
-
         }
-
     };
 
     const clearChat = () => {
-
         setMessages([]);
-
     };
 
     return (
-
         <div className="workspace">
 
             <div className="workspace-overlay">
 
                 {/* Header */}
-
                 <div className="workspace-header">
 
                     <div>
+                        <h1>
+                            PODIS AI Assistant
+                        </h1>
 
-                        <h1>PODIS AI Assistant</h1>
-
-                        <p>AI Powered Document Intelligence</p>
-
+                        <p>
+                            Ask questions from your private documents
+                        </p>
                     </div>
 
                     <div className="header-actions">
 
-                        <button
-
-                            className="clear-btn"
-
-                            onClick={clearChat}
-
-                        >
-
-                            Clear Chat
-
-                        </button>
+                        {messages.length > 0 && (
+                            <button
+                                className="clear-btn"
+                                onClick={clearChat}
+                            >
+                                Clear Chat
+                            </button>
+                        )}
 
                         <span className="status">
-
                             🟢 Online
-
                         </span>
 
                     </div>
@@ -149,39 +152,24 @@ function AIChatWorkspace() {
                 </div>
 
                 {/* Main Content */}
-
                 <div className="workspace-content">
 
-                    {
-
-                        messages.length === 0
-
-                        ?
-
-                        <Dashboard />
-
-                        :
-
+                    {messages.length === 0 ? (
+                        <AIChatEmptyState />
+                    ) : (
                         <ChatWindow
-
                             messages={messages}
-
                             typing={typing}
-
                         />
-
-                    }
+                    )}
 
                 </div>
 
-                {/* Footer */}
-
+                {/* Chat Input */}
                 <div className="workspace-footer">
 
                     <PromptInput
-
                         sendMessage={sendMessage}
-
                     />
 
                 </div>
@@ -189,9 +177,8 @@ function AIChatWorkspace() {
             </div>
 
         </div>
-
     );
-
 }
 
 export default AIChatWorkspace;
+

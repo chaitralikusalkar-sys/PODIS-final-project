@@ -9,56 +9,76 @@ import { loginUser } from "../api/authApi";
 import { saveToken } from "../utils/auth";
 
 function Login() {
-  const navigate = useNavigate();
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+    const navigate = useNavigate();
 
-  const handleLogin = async (formData) => {
-    try {
-      setLoading(true);
-      setError("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
-      const response = await loginUser(
-        formData.email,
-        formData.password
-      );
+    const handleLogin = async (formData) => {
 
-      saveToken(response.access_token);
+        try {
 
-      alert("Login Successful!");
+            setLoading(true);
+            setError("");
 
-      // Change to "/search" if that's your intended landing page.
-      navigate("/dashboard");
-    } catch (err) {
-      setError(err.message || "Login failed.");
-    } finally {
-      setLoading(false);
-    }
-  };
+            console.log("LOGIN DATA:", formData);
 
-  return (
-    <>
-      {loading && <FullScreenLoader />}
+            const response = await loginUser(
+                formData.username,
+                formData.password
+            );
 
-      <AuthLayout>
-        <div className="login-container">
-          <h2>PODIS Login</h2>
+            console.log("LOGIN SUCCESS:", response);
 
-          {error && (
-            <p style={{ color: "red" }}>
-              {error}
-            </p>
-          )}
+            if (!response?.access_token) {
+                throw new Error(
+                    "Login succeeded but no access token was received."
+                );
+            }
 
-          <LoginForm
-            onLogin={handleLogin}
-            loading={loading}
-          />
-        </div>
-      </AuthLayout>
-    </>
-  );
+            saveToken(response.access_token);
+
+            navigate("/dashboard");
+
+        } catch (err) {
+
+            console.error("LOGIN ERROR:", err);
+
+            setError(
+                err?.message ||
+                "Login failed. Please check your username and password."
+            );
+
+        } finally {
+
+            setLoading(false);
+        }
+    };
+
+    return (
+        <>
+            {loading && <FullScreenLoader />}
+
+            <AuthLayout
+                title="Welcome Back"
+                subtitle="Sign in to your Private Offline Document Intelligence System"
+            >
+
+                {error && (
+                    <div className="login-error">
+                        {error}
+                    </div>
+                )}
+
+                <LoginForm
+                    onLogin={handleLogin}
+                    loading={loading}
+                />
+
+            </AuthLayout>
+        </>
+    );
 }
 
 export default Login;
