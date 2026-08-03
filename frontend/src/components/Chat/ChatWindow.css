@@ -1,0 +1,14 @@
+.chat-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 35px;
+    background:#081120;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.chat-toolbar h2{
+    color:white;
+    font-size:22px;
+    font-weight:600;
+}

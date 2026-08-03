@@ -1,0 +1,213 @@
+.podi-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+}
+
+.speech-bubble{
+    background:rgba(255,255,255,.08);
+    color:white;
+    padding:18px 28px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    max-width:350px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    animation:popIn .8s ease;
+}
+
+.podi{
+    position:relative;
+    width:220px;
+    height:260px;
+    animation:float 3s ease-in-out infinite;
+}
+
+.head{
+    width:120px;
+    height:90px;
+    background:#60a5fa;
+    border-radius:22px;
+    margin:auto;
+    position:relative;
+    box-shadow:0 0 35px rgba(96,165,250,.4);
+}
+
+.eyes{
+    display:flex;
+    justify-content:space-evenly;
+    padding-top:28px;
+}
+
+.eye{
+    width:14px;
+    height:14px;
+    background:white;
+    border-radius:50%;
+    animation:blink 5s infinite;
+}
+
+.mouth{
+    width:36px;
+    height:6px;
+    background:white;
+    border-radius:20px;
+    margin:18px auto;
+}
+
+.body{
+    width:90px;
+    height:100px;
+    background:#2563eb;
+    margin:15px auto;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:32px;
+    font-weight:bold;
+    box-shadow:0 0 30px rgba(37,99,235,.4);
+}
+
+.logo{
+    animation:pulseLogo 2s infinite;
+}
+.arm{
+    width:18px;
+    height:70px;
+    background:#60a5fa;
+    position:absolute;
+    top:105px;
+    border-radius:20px;
+}
+
+.left-arm{
+    left:38px;
+}
+
+.right-arm{
+    right:38px;
+    transform-origin:top;
+    animation:wave 3s infinite;
+}
+
+.leg{
+    width:18px;
+    height:55px;
+    background:#60a5fa;
+    position:absolute;
+    bottom:0;
+    border-radius:20px;
+}
+
+.left-leg{
+    left:82px;
+}
+
+.right-leg{
+    right:82px;
+}
+
+.antenna{
+    width:4px;
+    height:28px;
+    background:#60a5fa;
+    margin:auto;
+}
+
+.antenna-light{
+    width:14px;
+    height:14px;
+    background:#38bdf8;
+    border-radius:50%;
+    margin-left:-5px;
+    box-shadow:0 0 18px #38bdf8;
+    animation:glow 1.5s infinite;
+}
+@keyframes float{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+@keyframes blink{
+
+0%,45%,100%{
+transform:scaleY(1);
+}
+
+50%{
+transform:scaleY(.1);
+}
+
+}
+
+@keyframes glow{
+
+0%,100%{
+opacity:1;
+transform:scale(1);
+}
+
+50%{
+opacity:.5;
+transform:scale(1.3);
+}
+
+}
+
+@keyframes wave{
+
+0%,100%{
+transform:rotate(0deg);
+}
+
+25%{
+transform:rotate(18deg);
+}
+
+50%{
+transform:rotate(-10deg);
+}
+
+75%{
+transform:rotate(18deg);
+}
+
+}
+
+@keyframes pulseLogo{
+
+0%,100%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.2);
+}
+
+}
+
+@keyframes popIn{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}

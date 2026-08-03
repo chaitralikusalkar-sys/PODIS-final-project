@@ -1,0 +1,135 @@
+.chat-header{
+
+    height:85px;
+
+    padding:0 35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:rgba(8,17,32,.95);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+}
+
+/* Left */
+
+.chat-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.chat-avatar{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#2563eb,#38bdf8);
+
+    font-size:24px;
+
+    color:white;
+
+}
+
+.chat-info h2{
+
+    font-size:22px;
+
+    color:white;
+
+    margin-bottom:6px;
+
+}
+
+.chat-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#94a3b8;
+
+    font-size:14px;
+
+}
+
+.status-dot{
+
+    color:#22c55e;
+
+    font-size:10px;
+
+}
+
+.separator{
+
+    margin:0 5px;
+
+}
+
+/* Right */
+
+.chat-actions{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.chat-actions button{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:12px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#13233f;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+.chat-actions button:hover{
+
+    background:#2563eb;
+
+    transform:translateY(-2px);
+
+}

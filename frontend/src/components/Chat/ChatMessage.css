@@ -1,0 +1,218 @@
+.chat-message{
+
+    display:flex;
+
+    width:100%;
+
+    margin-bottom:35px;
+
+    animation:fadeIn .4s ease;
+
+}
+
+/* Alignment */
+
+.chat-message.user{
+
+    justify-content:flex-end;
+
+}
+
+.chat-message.bot{
+
+    justify-content:flex-start;
+
+}
+
+/* Avatar */
+
+.avatar{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:22px;
+
+    flex-shrink:0;
+
+}
+
+.bot-avatar{
+
+    background:linear-gradient(135deg,#2563eb,#38bdf8);
+
+    color:white;
+
+    margin-right:18px;
+
+    box-shadow:0 0 30px rgba(59,130,246,.4);
+
+}
+
+.user-avatar{
+
+    background:#1e293b;
+
+    color:white;
+
+    margin-left:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+/* Content */
+
+.message-content{
+
+    max-width:72%;
+
+}
+
+/* Header */
+
+.message-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+}
+
+.sender-name{
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:15px;
+
+}
+
+.message-time{
+
+    color:#94a3b8;
+
+    font-size:12px;
+
+}
+
+/* Bot Bubble */
+
+.chat-message.bot .message-bubble{
+
+    background:#111c30;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#e2e8f0;
+
+}
+
+/* User Bubble */
+
+.chat-message.user .message-bubble{
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    color:white;
+
+}
+
+/* Bubble */
+
+.message-bubble{
+
+    padding:18px 22px;
+
+    border-radius:20px;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+    word-break:break-word;
+
+}
+
+/* Copy */
+
+.copy-btn{
+
+    margin-top:12px;
+
+    background:none;
+
+    border:none;
+
+    color:#94a3b8;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.copy-btn:hover{
+
+    color:#38bdf8;
+
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+.sources-container{
+    margin-top:15px;
+}
+
+.sources-container h4{
+    margin-bottom:10px;
+    color:#4f46e5;
+}
+
+.source-box{
+    background:#f4f4f4;
+    border-left:4px solid #4f46e5;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+    font-size:14px;
+    line-height:1.5;
+    white-space:pre-wrap;
+}
