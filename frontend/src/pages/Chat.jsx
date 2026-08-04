@@ -1,14 +1,9 @@
 import "./Chat.css";
 
-import ChatLayout from "../components/Chat/ChatLayout";
-import ChatWindow from "../components/Chat/ChatWindow";
+import AIChatWorkspace from "../components/ai/AIChatWorkspace";
 
 function Chat() {
-  return (
-    <ChatLayout>
-      <ChatWindow />
-    </ChatLayout>
-  );
+  return <AIChatWorkspace />;
 }
 
 export default Chat;

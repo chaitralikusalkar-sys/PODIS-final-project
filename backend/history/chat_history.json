@@ -1,0 +1,251 @@
+[
+    {
+        "question": "What is the work of Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?\n",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?\n",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "\"What is the work of Member 1?\"\n",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is the work of Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "question": "What is Member 1?",
+        "answer": "I couldn't find that information in the uploaded document."
+    },
+    {
+        "time": "2026-07-27 18:12:58",
+        "question": "What is this document about?",
+        "answer": "The document discusses the role and importance of education in society. It explores how education can contribute to personal growth, societal development, and the betterment of individuals within a community. The text references several sources including an examination planning website and an article from Leverage Edu discussing the significance of education."
+    },
+    {
+        "time": "2026-07-28 10:03:40",
+        "question": "Explain Machine Learning.",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-28 11:40:14",
+        "question": "Explain Machine Learning.",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-28 16:04:00",
+        "question": "Explain this document.",
+        "answer": "The document discusses the legal framework for fundamental rights in a constitutional system, focusing on how these rights are protected and enforced. It mentions that Part III of the Constitution does not confer fundamental rights but rather gives them existence and protection. The purpose is to shield certain subjects from political controversy and establish them as legal principles to be applied by the Supreme Court.\n\nThe document emphasizes that while fundamental rights can be infringed, there are special remedies provided for their enforcement. Article 32 of the Constitution guarantees the right to move the Supreme Court in cases of infringement of fundamental rights. This means that if someone's fundamental rights are violated, they have a constitutional right to seek legal action through the Supreme Court.\n\nAdditionally, the document notes that aggrieved individuals can also approach the High Court under Article 226 in case of infringements of fundamental rights. The High Court has the power to issue writs, directions, or orders similar to those in Habeas Corpus, Mandamus, and Certiorari.\n\nOverall, the document highlights the importance of fundamental rights and the mechanisms provided by the Constitution for their protection and enforcement."
+    },
+    {
+        "time": "2026-07-28 19:36:48",
+        "question": "Explain this document.",
+        "answer": "This document discusses the role and protection provided by the Supreme Court for fundamental rights under the Indian Constitution. It states that Part III of the Constitution does not confer fundamental rights but establishes their existence and gives them legal protection. The purpose is to shield certain subjects from political controversy, ensuring they remain beyond the reach of majorities and officials. \n\nWhen fundamental rights are infringed, Article 32 of the Constitution guarantees the right to move the Supreme Court for enforcement of these rights. In contrast, when ordinary rights are infringed, remedies are sought through ordinary law or by moving the Supreme Court. This document highlights that even the right to move the Supreme Court for enforcement of fundamental rights is itself considered a fundamental right.\n\nAdditionally, aggrieved individuals can approach the High Court under Article 226 if they believe their fundamental rights have been violated. Article 226 empowers the High Court to issue writs, directions, or orders akin to Habeas Corpus, Mandamus, and Certiorari.\n\nIn summary, this document emphasizes the significant role of the Supreme Court in protecting and enforcing fundamental rights as enshrined in the Indian Constitution."
+    },
+    {
+        "time": "2026-07-28 20:05:09",
+        "question": "Explain the main topic of this document.",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights in a constitutional system."
+    },
+    {
+        "time": "2026-07-28 20:28:03",
+        "question": "Explain this document.",
+        "answer": "This document discusses the role and enforcement mechanisms for fundamental rights under the Indian Constitution. Specifically:\n\n1. Part III of the Constitution doesn't directly confer fundamental rights; it recognizes their existence and protects them.\n2. The purpose is to shield certain matters from political debate, ensuring they are protected as legal principles applied by courts.\n3. For infringement of fundamental rights, there's a special remedy provided through the Supreme Court.\n4. For ordinary rights, aggrieved individuals can seek remedies through a motion to the Supreme Court under Article 32.\n5. The right to move the Supreme Court is itself considered a fundamental right when it comes to enforcing fundamental rights.\n6. Additionally, in cases of infringement of fundamental rights, aggrieved persons may also approach the High Court under Article 226.\n7. Article 226 gives the High Court authority to issue writs, directions, or orders that resemble habeas corpus, mandamus, and certiorari.\n\nOverall, the document outlines how the Indian legal system protects and enforces fundamental rights through various judicial mechanisms, ensuring these rights are not only recognized but also effectively protected against infringement."
+    },
+    {
+        "time": "2026-07-28 20:30:42",
+        "question": "hi",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-28 20:35:56",
+        "question": "hello",
+        "answer": "Hello! How can I assist you today?"
+    },
+    {
+        "time": "2026-07-28 21:00:25",
+        "question": "hello",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-28 21:01:14",
+        "question": "hi",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-29 10:56:51",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights as outlined in a constitution, with a specific focus on the role of the High Court in issuing writs to enforce these rights."
+    },
+    {
+        "time": "2026-07-29 11:12:04",
+        "question": "hello",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-29 11:26:06",
+        "question": "hello",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-29 11:33:37",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the fundamental rights in the context of constitutions, with a focus on how they are protected and enforced."
+    },
+    {
+        "time": "2026-07-29 11:37:21",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the fundamental rights as conferred and protected by the Constitution, particularly focusing on the role of the High Court in enforcing both fundamental and ordinary rights."
+    },
+    {
+        "time": "2026-07-29 11:51:37",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the fundamental rights as conferred by the Constitution, with a focus on their enforcement mechanisms."
+    },
+    {
+        "time": "2026-07-29 11:54:55",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the fundamental rights and their protection under the Constitution, with a focus on the role of courts in enforcing these rights."
+    },
+    {
+        "time": "2026-07-29 12:19:16",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the fundamental rights guaranteed by the Constitution and the mechanisms provided for their enforcement, including writs, directions, or orders issued by the High Court."
+    },
+    {
+        "time": "2026-07-29 12:34:03",
+        "question": "What is the main topic of this document? ",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights as outlined in the Constitution, particularly highlighting the role of the Supreme Court and High Court in safeguarding these rights."
+    },
+    {
+        "time": "2026-07-29 12:54:51",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is fundamental rights as per the Indian Constitution, with a focus on their protection and enforcement."
+    },
+    {
+        "time": "2026-07-29 12:58:31",
+        "question": "Summarize this document.",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-29 12:59:17",
+        "question": "Extract the important keywords.",
+        "answer": "Education, Constitution, Fundamental Rights, Individual Freedom, Personal Development, State Affairs, Citizenship"
+    },
+    {
+        "time": "2026-07-29 13:50:44",
+        "question": "Summarize this document.",
+        "answer": "The document discusses the importance of education in society and its role in shaping individuals into responsible members. It emphasizes that a well-educated person contributes significantly to the betterment of society by bringing maturity and responsibility. The document also touches on how education is essential for personal development and highlights references from reputable sources like \"Daily Life & Betterment of Society\" and \"What is the Importance of Education in Society? Leverage Edu.\""
+    },
+    {
+        "time": "2026-07-29 14:09:49",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights as outlined in the Constitution, with a focus on how these rights are safeguarded by both the High Court and the Supreme Court."
+    },
+    {
+        "time": "2026-07-29 14:16:57",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights as stipulated in the Constitution."
+    },
+    {
+        "time": "2026-07-29 14:17:01",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights as stipulated in the Constitution."
+    },
+    {
+        "time": "2026-07-29 14:39:02",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights under the Constitution, with a focus on how these rights are safeguarded by specific remedies provided by both the High Court and the Supreme Court."
+    },
+    {
+        "time": "2026-07-29 14:49:39",
+        "question": "hello",
+        "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-29 14:51:09",
+        "question": " What is the main topic?  ",
+        "answer": "The main topic is \"Education in Society\" and its importance."
+    },
+    {
+        "time": "2026-07-29 15:16:09",
+        "question": "hi",
+        "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-29 15:16:18",
+        "question": "hello",
+        "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-29 15:17:22",
+        "question": "what is ai",
+        "answer": "I don't know based on the provided document."
+    },
+    {
+        "time": "2026-07-30 10:38:53",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the protection and enforcement of fundamental rights as stipulated by the Constitution, with a focus on how these rights are protected and enforced by the Supreme Court and High Court in India."
+    },
+    {
+        "time": "2026-07-30 10:43:38",
+        "question": "hello",
+        "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-30 10:46:51",
+        "question": "hello",
+        "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-30 10:49:26",
+        "question": "What is the main topic of this document?",
+        "answer": "The main topic of this document is the fundamental rights as per the Indian Constitution, their protection, and the remedies available for their infringement."
+    },
+    {
+        "time": "2026-07-30 11:10:38",
+        "question": "hello",
+        "answer": "Hello! 👋 How can I help you with your document today?"
+    },
+    {
+        "time": "2026-07-30 13:09:48",
+        "question": "what is the main topic of this document?",
+        "answer": "404 Client Error: Not Found for url: http://localhost:11434/api/generate"
+    },
+    {
+        "time": "2026-07-30 13:27:35",
+        "question": "What is the main topic of this document?",
+        "answer": "404 Client Error: Not Found for url: http://localhost:11434/api/generate"
+    },
+    {
+        "time": "2026-08-01 20:50:28",
+        "question": "What is the main topic of this document?",
+        "answer": "404 Client Error: Not Found for url: http://localhost:11434/api/generate"
+    }
+]
