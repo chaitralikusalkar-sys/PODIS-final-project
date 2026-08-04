@@ -1,0 +1,329 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 3588
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 18 Tf
+20.6999999999999993 TL
+0 g
+56.6929133858267775 785.1970866141732586 Td
+(PODIS AI Chat Export) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0 g
+56.6929133858267775 742.6774015748030706 Td
+(User:) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+56.6929133858267775 720.0002362204724022 Td
+(what is java) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0 g
+56.6929133858267775 671.8112598425196893 Td
+(AI:) Tj
+ET
+BT
+/F1 11 Tf
+12.6499999999999986 TL
+0 g
+56.6929133858267775 649.1340944881889072 Td
+(Java is a high-level, object-oriented programming language developed by Sun Microsystems \(now) Tj
+T* (owned by Oracle Corporation\). It was introduced in 1995 and has since become one of the most) Tj
+T* (widely used programming languages. Java is designed to be platform independent, meaning that it) Tj
+T* (can run on any device with a Java Virtual Machine \(JVM\) installed, without requiring modifications) Tj
+T* (to the code itself.) Tj
+T* () Tj
+T* (The core features of Java include:) Tj
+T* () Tj
+T* (1. Object-oriented design principles: This includes encapsulation, inheritance, and polymorphism.) Tj
+T* (2. Platform independence: Java programs can be run on any platform that has a JVM installed.) Tj
+T* (3. Security: Java's security model is designed to protect against threats like buffer overflows and) Tj
+T* (other types of attacks.) Tj
+T* (4. Multithreading: Java provides built-in support for multithreading, allowing developers to write) Tj
+T* (efficient concurrent programs.) Tj
+T* (5. Platform independence: Java code can run on any platform that has a JVM installed, without) Tj
+T* (requiring modifications to the code itself.) Tj
+T* (6. Robust nature: Java is designed to prevent common errors and exceptions from occurring in) Tj
+T* (most cases.) Tj
+T* (7. Large community support: The Java community has a large number of resources available for) Tj
+T* (learning and troubleshooting.) Tj
+T* () Tj
+T* (Java uses an object-oriented approach to design and development, which involves creating objects) Tj
+T* (that contain data \(attributes\) and methods \(functions\). This allows developers to organize complex) Tj
+T* (programs into smaller, more manageable pieces called classes.) Tj
+T* () Tj
+T* (Some key concepts in Java include:) Tj
+T* () Tj
+T* (1. Variables: These are the basic units of storage for data in a program.) Tj
+T* (2. Data types: Java has several built-in data types, such as int, double, and boolean, which) Tj
+T* (determine how much memory is allocated to store a variable's value.) Tj
+T* (3. Operators: These are symbols used to perform arithmetic or comparison operations on variables.) Tj
+T* (4. Control structures: These allow developers to control the flow of their programs by determining) Tj
+T* (what actions should be taken based on certain conditions. Examples include if/else statements and) Tj
+T* (loops \(for, while\).) Tj
+T* (5. Functions: These are blocks of code that can be called multiple times from different parts of a) Tj
+T* (program.) Tj
+T* (6. Arrays: These are collections of data of the same type stored in contiguous memory locations.) Tj
+T* (7. Objects: These are instances of classes and contain both data and methods \(functions\) defined) Tj
+T* (for them.) Tj
+T* (8. Inheritance: This is a mechanism by which one class can inherit properties from another class,) Tj
+T* (allowing for more modular code organization.) Tj
+T* (9. Polymorphism: This is the ability to take on different forms or behaviors in different contexts,) Tj
+T* (such as when dealing with method overriding and overloading.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 24
+>>
+stream
+0.5670000000000001 w
+0 G
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R ]
+/Count 2
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+/F6 12 0 R
+/F7 13 0 R
+/F8 14 0 R
+/F9 15 0 R
+/F10 16 0 R
+/F11 17 0 R
+/F12 18 0 R
+/F13 19 0 R
+/F14 20 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+21 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20260803114541+05'30')
+>>
+endobj
+22 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000004003 00000 n 
+0000005828 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000003792 00000 n 
+0000003929 00000 n 
+0000004066 00000 n 
+0000004191 00000 n 
+0000004321 00000 n 
+0000004454 00000 n 
+0000004592 00000 n 
+0000004716 00000 n 
+0000004845 00000 n 
+0000004977 00000 n 
+0000005113 00000 n 
+0000005241 00000 n 
+0000005368 00000 n 
+0000005497 00000 n 
+0000005630 00000 n 
+0000005732 00000 n 
+0000006078 00000 n 
+0000006164 00000 n 
+trailer
+<<
+/Size 23
+/Root 22 0 R
+/Info 21 0 R
+/ID [ <E6C063F8DACDC70DC51C8C0B324EC594> <E6C063F8DACDC70DC51C8C0B324EC594> ]
+>>
+startxref
+6268
+%%EOF

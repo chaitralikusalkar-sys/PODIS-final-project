@@ -1,0 +1,26 @@
+.user-card{
+    width:300px;
+    margin:auto;
+    text-align:center;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.user-card h2{
+    margin:15px 0;
+}
+
+.user-card p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.user-card button{
+    padding:12px 20px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}

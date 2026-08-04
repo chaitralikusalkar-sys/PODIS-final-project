@@ -1,23 +1,21 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import "../styles/Navbar.css";
+import ThemeToggle from "./ThemeToggle";
+import "./Navbar.css";
 
 function Navbar() {
-
     const navigate = useNavigate();
 
     const handleLogout = () => {
-
         localStorage.removeItem("token");
         localStorage.removeItem("access_token");
 
         navigate("/");
-
     };
 
     return (
-
         <nav className="navbar">
 
+            {/* Logo */}
             <div className="logo">
 
                 <div className="logo-icon">
@@ -25,17 +23,13 @@ function Navbar() {
                 </div>
 
                 <div className="logo-text">
-
                     <h2>PODIS</h2>
-
-                    <span>
-                        Offline AI
-                    </span>
-
+                    <span>Offline AI</span>
                 </div>
 
             </div>
 
+            {/* Navigation */}
             <ul className="nav-links">
 
                 <li>
@@ -51,12 +45,23 @@ function Navbar() {
 
                 <li>
                     <NavLink
+                        to="/dashboard"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        Dashboard
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
                         to="/documents"
                         className={({ isActive }) =>
                             isActive ? "nav-active" : ""
                         }
                     >
-                        My Documents
+                        Documents
                     </NavLink>
                 </li>
 
@@ -68,17 +73,6 @@ function Navbar() {
                         }
                     >
                         Upload
-                    </NavLink>
-                </li>
-
-                <li>
-                    <NavLink
-                        to="/dashboard"
-                        className={({ isActive }) =>
-                            isActive ? "nav-active" : ""
-                        }
-                    >
-                        Dashboard
                     </NavLink>
                 </li>
 
@@ -115,9 +109,23 @@ function Navbar() {
                     </NavLink>
                 </li>
 
+                <li>
+                    <NavLink
+                        to="/profile"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        Profile
+                    </NavLink>
+                </li>
+
             </ul>
 
+            {/* Right Side */}
             <div className="profile">
+
+                <ThemeToggle />
 
                 <span className="user">
                     👤 User
@@ -133,9 +141,7 @@ function Navbar() {
             </div>
 
         </nav>
-
     );
-
 }
 
 export default Navbar;

@@ -1,25 +1,42 @@
+import "./App.css";
+
+import { BrowserRouter } from "react-router-dom";
+import { useState, useEffect } from "react";
+
 import Navbar from "./components/Navbar";
-import AppRoutes from "./routes/AppRoutes";
 import Footer from "./components/Footer";
+import SplashScreen from "./components/SplashScreen";
 
-function App(){
+import AppRoutes from "./routes/AppRoutes";
 
-return (
+function App() {
+  const [loading, setLoading] = useState(true);
 
-<div className="app">
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 5000);
 
-<Navbar/>
+    return () => clearTimeout(timer);
+  }, []);
 
-<main className="main-content">
-<AppRoutes/>
-</main>
+  if (loading) {
+    return <SplashScreen />;
+  }
 
-<Footer/>
+  return (
+    <BrowserRouter>
+      <div className="app">
+        <Navbar />
 
-</div>
+        <main className="main-content">
+          <AppRoutes />
+        </main>
 
-);
-
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
 }
 
 export default App;

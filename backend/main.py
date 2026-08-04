@@ -1,10 +1,16 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
-# AI Router
+# Existing API Routers
+from api.upload import router as upload_router
+from api.ask import router as ask_router
+from api.documents import router as document_router
+from api.history import router as history_router
+
+# New Routers
 from routers.ai import router as ai_router
 
-# Other Routers
 from routes.dashboard import router as dashboard_router
 from routes.auth import router as auth_router
 from routes.documents import router as document_router
@@ -31,22 +37,58 @@ app.add_middleware(
 )
 
 # ==========================
-# Routers
+# Register Existing API Routers
+# ==========================
+app.include_router(upload_router)
+app.include_router(ask_router)
+app.include_router(document_router)
+app.include_router(history_router)
+
+# ==========================
+# Register New Routers
 # ==========================
 app.include_router(auth_router)
-app.include_router(document_router)
 app.include_router(chat_router)
 app.include_router(settings_router)
 app.include_router(dashboard_router)
-
-# AI Router
 app.include_router(ai_router)
 
 # ==========================
-# Home API
+# Home Route
 # ==========================
 @app.get("/")
 def home():
     return {
         "message": "PODIS Backend Running Successfully"
     }
+
+
+# ==========================
+# HTTP Exception Handler
+# ==========================
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "success": False,
+            "error": exc.detail
+        }
+    )
+
+
+# ==========================
+# Global Exception Handler
+# ==========================
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    print(f"[ERROR] {exc}")
+
+    return JSONResponse(
+        status_code=500,
+        content={
+            "success": False,
+            "error": "Internal Server Error",
+            "message": str(exc)
+        }
+    )
