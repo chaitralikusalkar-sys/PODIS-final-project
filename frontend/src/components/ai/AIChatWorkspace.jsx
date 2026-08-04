@@ -33,6 +33,8 @@ function AIChatWorkspace() {
         try {
             // 🔒 Existing backend API — DO NOT CHANGE
             const result = await chatWithAI(text);
+            console.log("RAW AI ANSWER:");
+console.log(result.answer);
 
             /*
              * Backend response:

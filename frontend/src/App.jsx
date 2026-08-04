@@ -1,111 +1,25 @@
+import Navbar from "./components/Navbar";
+import AppRoutes from "./routes/AppRoutes";
+import Footer from "./components/Footer";
 
-import { Routes, Route, Navigate } from "react-router-dom";
+function App(){
 
-import Dashboard from "./pages/Dashboard";
-import Documents from "./pages/Documents";
-import SemanticSearch from "./pages/SemanticSearch";
-import OCRResult from "./pages/OCRResult";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import AIPage from "./pages/AIPage";
+return (
 
-import PrivateRoute from "./components/PrivateRoute";
+<div className="app">
 
-import "./App.css";
+<Navbar/>
 
-function App() {
-  return (
-    <Routes>
+<main className="main-content">
+<AppRoutes/>
+</main>
 
-      {/* Default */}
-      <Route
-        path="/"
-        element={<Navigate to="/login" replace />}
-      />
+<Footer/>
 
-      {/* Public Pages */}
-      <Route
-        path="/login"
-        element={<Login />}
-      />
+</div>
 
-      <Route
-        path="/register"
-        element={<Register />}
-      />
+);
 
-      {/* Dashboard */}
-      <Route
-        path="/dashboard"
-        element={
-          <PrivateRoute>
-            <Dashboard />
-          </PrivateRoute>
-        }
-      />
-
-      {/* Documents */}
-      <Route
-        path="/documents"
-        element={
-          <PrivateRoute>
-            <Documents />
-          </PrivateRoute>
-        }
-      />
-
-      {/* Semantic Search */}
-      <Route
-        path="/search"
-        element={
-          <PrivateRoute>
-            <SemanticSearch />
-          </PrivateRoute>
-        }
-      />
-
-      {/* OCR */}
-      <Route
-        path="/ocr"
-        element={
-          <PrivateRoute>
-            <OCRResult />
-          </PrivateRoute>
-        }
-      />
-
-      {/* AI */}
-      <Route
-        path="/ai"
-        element={
-          <PrivateRoute>
-            <AIPage />
-          </PrivateRoute>
-        }
-      />
-
-      {/* 404 */}
-      <Route
-        path="*"
-        element={
-          <div
-            style={{
-              minHeight: "100vh",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              flexDirection: "column",
-            }}
-          >
-            <h1>404</h1>
-            <p>Page Not Found</p>
-          </div>
-        }
-      />
-
-    </Routes>
-  );
 }
 
 export default App;
-

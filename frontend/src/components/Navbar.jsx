@@ -1,85 +1,141 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "../styles/Navbar.css";
 
 function Navbar() {
-  return (
-    <nav className="navbar">
 
-      <div className="logo">
+    const navigate = useNavigate();
 
-        <div className="logo-icon">
-          🛡️
-        </div>
+    const handleLogout = () => {
 
-        <div className="logo-text">
-          <h2>PODIS</h2>
-          <span>Offline AI</span>
-        </div>
+        localStorage.removeItem("token");
+        localStorage.removeItem("access_token");
 
-      </div>
+        navigate("/");
 
-      <ul className="nav-links">
+    };
 
-        <li>
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              isActive ? "nav-active" : ""
-            }
-          >
-            Dashboard
-          </NavLink>
-        </li>
+    return (
 
-        <li>
-          <NavLink
-            to="/ocr"
-            className={({ isActive }) =>
-              isActive ? "nav-active" : ""
-            }
-          >
-            OCR
-          </NavLink>
-        </li>
+        <nav className="navbar">
 
-        <li>
-          <NavLink
-            to="/history"
-            className={({ isActive }) =>
-              isActive ? "nav-active" : ""
-            }
-          >
-            History
-          </NavLink>
-        </li>
+            <div className="logo">
 
-        <li>
-          <NavLink
-            to="/settings"
-            className={({ isActive }) =>
-              isActive ? "nav-active" : ""
-            }
-          >
-            Settings
-          </NavLink>
-        </li>
+                <div className="logo-icon">
+                    🛡️
+                </div>
 
-      </ul>
+                <div className="logo-text">
 
-      <div className="profile">
+                    <h2>PODIS</h2>
 
-        <span className="user">
-          👤 User
-        </span>
+                    <span>
+                        Offline AI
+                    </span>
 
-        <button className="logout-btn">
-          Logout
-        </button>
+                </div>
 
-      </div>
+            </div>
 
-    </nav>
-  );
+            <ul className="nav-links">
+
+                <li>
+                    <NavLink
+                        to="/"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        Home
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/documents"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        My Documents
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/upload"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        Upload
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/dashboard"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        Dashboard
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/chat"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        AI Chat
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/history"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        History
+                    </NavLink>
+                </li>
+
+                <li>
+                    <NavLink
+                        to="/settings"
+                        className={({ isActive }) =>
+                            isActive ? "nav-active" : ""
+                        }
+                    >
+                        Settings
+                    </NavLink>
+                </li>
+
+            </ul>
+
+            <div className="profile">
+
+                <span className="user">
+                    👤 User
+                </span>
+
+                <button
+                    className="logout-btn"
+                    onClick={handleLogout}
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+
+    );
+
 }
 
 export default Navbar;

@@ -74,10 +74,11 @@
 
 }
 
-.message-text{
-
-    line-height:1.7;
-
+.message-text {
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .response-info{

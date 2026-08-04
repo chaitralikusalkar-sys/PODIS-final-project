@@ -1,35 +1,20 @@
-import axios from "axios";
+import API from "./axios";
 
-const API = axios.create({
+export const uploadDocument = async (file) => {
 
-    baseURL: "http://127.0.0.1:8000"
+    const formData = new FormData();
 
-});
+    formData.append("file", file);
 
-export const uploadDocument = async(file)=>{
-
-    const formData=new FormData();
-
-    formData.append("file",file);
-
-    const response=await API.post(
-
-        "/ai/process",
-
+    const response = await API.post(
+        "/documents/upload",
         formData,
-
         {
-
-            headers:{
-
-                "Content-Type":"multipart/form-data"
-
+            headers: {
+                "Content-Type": "multipart/form-data"
             }
-
         }
-
     );
 
     return response.data;
-
-}
+};

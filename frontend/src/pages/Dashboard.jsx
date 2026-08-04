@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import Sidebar from "../components/Sidebar/Sidebar";
-import Footer from "../components/Footer";
 
 import WelcomeSection from "../components/dashboard/WelcomeSection";
 import OverviewCards from "../components/dashboard/OverviewCards";
@@ -44,7 +43,6 @@ function Dashboard() {
 
         <QuickAccess />
 
-        <Footer />
 
       </main>
 

@@ -6,8 +6,12 @@ function QuickAccess() {
     const navigate = useNavigate();
 
     const openAIChat = () => {
-        navigate("/ai");
+        navigate("/chat");
     };
+
+const openDocuments = () => {
+    navigate("/documents");
+};
 
     return (
 
@@ -21,8 +25,8 @@ function QuickAccess() {
                 🤖 Open AI Chat
             </button>
 
-            <button>
-                View Documents
+            <button onClick={openDocuments}>
+                📄 View Documents
             </button>
 
         </div>

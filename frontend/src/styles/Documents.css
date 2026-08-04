@@ -1,0 +1,345 @@
+/* ==========================================
+   DOCUMENTS PAGE
+========================================== */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #081221 0%, #0f172a 100%);
+    color: white;
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 35px;
+    overflow-y: auto;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+    font-size: 34px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   MAIN CARD
+========================================== */
+
+.project-statistics {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+
+/* ==========================================
+   TITLE ROW
+========================================== */
+
+.document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.document-header h3 {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+}
+
+.document-count {
+    color: #60a5fa;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.loading-box,
+.empty-box {
+    text-align: center;
+    padding: 70px 20px;
+    color: #94a3b8;
+}
+
+.loading-box .icon,
+.empty-box .icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.empty-box h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   DOCUMENT LIST
+========================================== */
+
+.documents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ==========================================
+   DOCUMENT CARD
+========================================== */
+
+.document-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    transition: .3s ease;
+}
+
+.document-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: rgba(96,165,250,.4);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+
+}
+
+
+/* ==========================================
+   LEFT SECTION
+========================================== */
+
+.document-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    flex: 1;
+
+}
+
+.document-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: rgba(37,99,235,.2);
+
+    font-size: 28px;
+
+}
+
+.document-details h4 {
+
+    margin: 0 0 6px;
+
+    color: white;
+
+    font-size: 18px;
+
+}
+
+.document-details span {
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.document-status {
+
+    color: #4ade80;
+
+    font-weight: 600;
+
+    margin-right: 20px;
+
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.document-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+.document-actions button {
+
+    border: none;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+    color: white;
+
+    font-weight: 600;
+
+}
+
+.view-btn {
+
+    background: #2563eb;
+
+}
+
+.view-btn:hover {
+
+    background: #1d4ed8;
+
+}
+
+.delete-btn {
+
+    background: #dc2626;
+
+}
+
+.delete-btn:hover {
+
+    background: #b91c1c;
+
+}
+
+
+/* ==========================================
+   ERROR BOX
+========================================== */
+
+.error-box {
+
+    background: rgba(220,38,38,.15);
+
+    border: 1px solid rgba(248,113,113,.3);
+
+    color: #fca5a5;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width:900px) {
+
+    .dashboard-content {
+
+        padding: 20px;
+
+    }
+
+    .document-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+    }
+
+    .document-status {
+
+        margin: 0;
+
+    }
+
+    .document-actions {
+
+        width: 100%;
+
+    }
+
+    .document-actions button {
+
+        flex: 1;
+
+    }
+
+}
+
+@media (max-width:600px) {
+
+    .welcome-section h2 {
+
+        font-size: 28px;
+
+    }
+
+    .document-info {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+}

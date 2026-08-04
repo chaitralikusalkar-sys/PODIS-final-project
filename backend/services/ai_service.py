@@ -1,5 +1,5 @@
 from sentence_transformers import SentenceTransformer
-
+from services.llm_service import generate_answer
 from utils.embedding import create_embeddings
 from utils.pdf_reader import extract_text_from_pdf
 from utils.text_splitter import split_text_into_chunks
@@ -389,19 +389,22 @@ def ask_question(
         f"(Page {page_number})"
     )
 
-
     # ======================================
     # EXACT MODE
     # ======================================
 
-    print(
-        "\n✅ RELEVANT INFORMATION FOUND"
-    )
+    print("\n==============================")
+    print("GENERATING AI ANSWER")
+    print("==============================")
 
-    print(
-        "Returning original PDF text."
+    context = "\n\n".join(
+        chunk["text"]
+        for chunk in valid_chunks[:3]
+   )
+    ai_answer = generate_answer(
+        question,
+        context
     )
-
 
     return {
 
@@ -409,7 +412,7 @@ def ask_question(
         question,
 
         "answer":
-        best_result["text"],
+        ai_answer,
 
         "page":
         page_number,
